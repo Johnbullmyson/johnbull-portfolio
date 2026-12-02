@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnbull — Community Manager &amp; Moderator</title>
+<meta name="description" content="Portfolio of Johnbull (Psalmist Emmanuel Thomas) — community manager and moderator based in Nigeria. Currently a moderator for the KindWorld community.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #141414;
+    --charcoal: #3d3d3d;
+    --charcoal-2: #343434;
+    --paper: #ececec;
+    --white: #ffffff;
+    --muted: rgba(255,255,255,.68);
+    --line: rgba(255,255,255,.14);
+    --radius: 26px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    background: var(--charcoal);
+    color: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 26px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    background: rgba(20,20,20,.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .nav {
+    max-width: 1120px; margin: 0 auto; padding: 15px 26px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { font-weight: 600; letter-spacing: .14em; font-size: .95rem; text-transform: uppercase; text-decoration: none; }
+  .brand:hover { text-decoration: none; }
+  .brand span { font-weight: 300; opacity: .7; }
+  nav.links a {
+    color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 400;
+    margin-left: 26px; letter-spacing: .04em; transition: color .2s;
+  }
+  nav.links a:hover { color: var(--white); }
+  @media (max-width: 920px) {
+    nav.links a { margin-left: 15px; font-size: .82rem; }
+    nav.links a.hide-sm { display: none; }
+  }
+  @media (max-width: 560px) {
+    nav.links a { margin-left: 11px; font-size: .76rem; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100svh;
+    display: flex; align-items: center;
+    background: #222 url("assets/hero.jpg") no-repeat;
+    background-size: cover; background-position: center 20%;
+    padding: 120px 0 90px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.55) 45%, rgba(10,10,10,.15) 75%, rgba(10,10,10,.35) 100%);
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .script {
+    font-family: "Caveat", cursive; font-weight: 600;
+    color: rgba(255,255,255,.85);
+  }
+  .hero .script { font-size: clamp(1.7rem, 4vw, 2.6rem); display: block; margin-bottom: 2px; }
+  .hero h1 {
+    font-size: clamp(3rem, 9.5vw, 7rem);
+    font-weight: 300; line-height: 1.02; letter-spacing: -.01em;
+    max-width: 12ch;
+  }
+  .hero h1 b { font-weight: 600; }
+  .hero .role {
+    margin-top: 22px; font-size: clamp(1rem, 2.2vw, 1.35rem);
+    font-weight: 300; color: rgba(255,255,255,.85); max-width: 34ch;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    margin-top: 26px; padding: 9px 18px;
+    border: 1px solid rgba(255,255,255,.45); border-radius: 999px;
+    font-size: .82rem; font-weight: 500; letter-spacing: .06em;
+    background: rgba(0,0,0,.3); backdrop-filter: blur(6px);
+  }
+  .badge .dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #7CFF9B;
+    box-shadow: 0 0 0 0 rgba(124,255,155,.7); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(124,255,155,.6); }
+    70% { box-shadow: 0 0 0 10px rgba(124,255,155,0); }
+    100% { box-shadow: 0 0 0 0 rgba(124,255,155,0); }
+  }
+  .scroll-down {
+    position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+    z-index: 1; color: rgba(255,255,255,.8); font-size: 1.5rem; text-decoration: none;
+    animation: bob 1.8s ease-in-out infinite;
+  }
+  .scroll-down:hover { color: #fff; text-decoration: none; }
+  @keyframes bob { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,9px); } }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    background: var(--ink); border-block: 1px solid rgba(255,255,255,.1);
+    overflow: hidden; padding: 15px 0; white-space: nowrap;
+  }
+  .marquee .track { display: inline-flex; gap: 0; animation: scroll-x 30s linear infinite; }
+  .marquee span {
+    font-size: .85rem; letter-spacing: .22em; text-transform: uppercase;
+    color: rgba(255,255,255,.6); padding: 0 26px; font-weight: 400;
+  }
+  .marquee span::after { content: "✦"; margin-left: 52px; color: rgba(255,255,255,.3); }
+  @keyframes scroll-x { to { transform: translateX(-50%); } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 92px 0; }
+  .eyebrow {
+    font-family: "Caveat", cursive; font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+    font-weight: 600; color: rgba(255,255,255,.75); margin-bottom: 6px;
+  }
+  h2 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+  .section-sub { color: var(--muted); margin-top: 14px; max-width: 60ch; }
+
+  /* About */
+  #about { background: var(--charcoal); }
+  .about-statement {
+    font-size: clamp(1.45rem, 3.4vw, 2.5rem);
+    font-weight: 700; line-height: 1.35; max-width: 21ch;
+    margin-top: 26px;
+  }
+  .about-statement .soft { color: rgba(255,255,255,.55); font-weight: 600; }
+  .about-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 44px;
+    align-items: start; margin-top: 10px;
+  }
+  .kindworld-card {
+    background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.16);
+    border-radius: var(--radius); padding: 34px 32px;
+    position: relative; overflow: hidden;
+  }
+  .kindworld-card::after {
+    content: "K"; position: absolute; right: -14px; bottom: -58px;
+    font-size: 11rem; font-weight: 700; color: rgba(255,255,255,.05); line-height: 1;
+  }
+  .kindworld-card .tag {
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: rgba(255,255,255,.6); font-weight: 500;
+  }
+  .kindworld-card h3 { font-size: 1.35rem; font-weight: 600; margin: 10px 0 12px; }
+  .kindworld-card p { color: var(--muted); font-size: .95rem; position: relative; z-index: 1; }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } .about-statement { max-width: none; } }
+
+  /* Services */
+  #services { background: var(--charcoal-2); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    border: 1px solid var(--line); border-radius: 20px; padding: 30px 26px;
+    background: rgba(255,255,255,.03);
+    transition: background .25s, transform .25s, border-color .25s;
+  }
+  .card:hover { background: var(--white); color: var(--ink); transform: translateY(-6px); border-color: var(--white); }
+  .card:hover p { color: rgba(20,20,20,.72); }
+  .card .num {
+    font-family: "Caveat", cursive; font-size: 1.5rem; font-weight: 600;
+    color: rgba(255,255,255,.5); transition: color .25s;
+  }
+  .card:hover .num { color: rgba(20,20,20,.45); }
+  .card h3 { font-size: 1.12rem; font-weight: 600; margin: 8px 0 10px; }
+  .card p { color: var(--muted); font-size: .92rem; transition: color .25s; }
+
+  /* Certificates */
+  #certificates { background: var(--charcoal); }
+  .certs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 46px;
+  }
+  .certs figure {
+    background: #fff; padding: 10px; border-radius: 14px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.35);
+    transition: transform .3s;
+  }
+  .certs figure:nth-child(2) { transform: translateY(30px); }
+  .certs figure:hover { transform: translateY(-8px); }
+  .certs figure:nth-child(2):hover { transform: translateY(20px); }
+  .certs img { border-radius: 8px; width: 100%; height: auto; }
+  @media (max-width: 820px) {
+    .certs { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+    .certs figure:nth-child(2) { transform: none; }
+    .certs figure:nth-child(2):hover { transform: translateY(-8px); }
+  }
+
+  /* Companies */
+  #companies { background: var(--ink); }
+  .company-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
+  @media (max-width: 860px) { .company-grid { grid-template-columns: 1fr; } }
+  .company-photo {
+    border-radius: 140px 26px 26px 26px; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(0,0,0,.5);
+  }
+  .company-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+  .pills { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+  .pill {
+    border: 1px solid rgba(255,255,255,.22); border-radius: 14px;
+    padding: 14px 24px; font-weight: 500; font-size: .98rem;
+    background: rgba(255,255,255,.04); transition: border-color .2s, background .2s;
+  }
+  .pill:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.08); }
+  .pill small { display: block; font-weight: 300; font-size: .76rem; color: var(--muted); }
+  .pill.current { border-color: rgba(124,255,155,.55); }
+  .pill.current b { color: #7CFF9B; font-weight: 600; }
+
+  /* Testimonials */
+  #testimonials { background: var(--charcoal-2); }
+  .big-quote {
+    font-size: clamp(1.4rem, 3.2vw, 2.3rem); font-weight: 300;
+    line-height: 1.45; max-width: 30ch;
+  }
+  .big-quote::before { content: "“"; font-family: "Caveat", cursive; font-size: 3.4em; line-height: 0; vertical-align: -.35em; margin-right: 6px; color: rgba(255,255,255,.35); }
+  .big-quote footer { margin-top: 26px; font-size: .95rem; font-style: normal; color: var(--muted); }
+  .big-quote footer strong { color: var(--white); font-weight: 600; display: block; font-size: 1.05rem; }
+  .letter {
+    background: var(--paper); color: #222; border-radius: 30px;
+    padding: clamp(30px, 5vw, 54px); margin-top: 54px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.35);
+  }
+  .letter p { margin-bottom: 16px; font-size: .97rem; color: #333; }
+  .letter .sig { font-family: "Caveat", cursive; font-size: 1.6rem; font-weight: 700; color: #111; margin-top: 26px; margin-bottom: 0; }
+  .letter .role-line { font-size: .88rem; color: #666; }
+
+  /* Contact */
+  .contact {
+    position: relative; padding: 120px 0 110px;
+    background: #222 url("assets/hero.jpg") no-repeat;
+    background-size: cover; background-position: center 30%;
+  }
+  .contact::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,.82), rgba(10,10,10,.6) 55%, rgba(10,10,10,.85));
+  }
+  .contact .wrap { position: relative; z-index: 1; }
+  .contact h2 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 300; }
+  .contact .email {
+    display: inline-block; margin-top: 34px;
+    font-size: clamp(1.1rem, 3vw, 1.8rem); font-weight: 500;
+    color: var(--white); text-decoration: none;
+    border-bottom: 2px solid rgba(255,255,255,.4); padding-bottom: 6px;
+    transition: border-color .2s; word-break: break-word;
+  }
+  .contact .email:hover { border-color: #fff; text-decoration: none; }
+  .follow { margin-top: 48px; }
+  .follow .label { font-size: 1.05rem; font-weight: 300; color: rgba(255,255,255,.85); margin-bottom: 16px; }
+  .socials { display: flex; gap: 14px; flex-wrap: wrap; }
+  .socials a {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+    padding: 12px 24px; text-decoration: none; font-size: .92rem; font-weight: 500;
+    background: rgba(0,0,0,.35); backdrop-filter: blur(6px);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .socials a:hover { background: #fff; color: #111; border-color: #fff; text-decoration: none; }
+  .socials svg { width: 17px; height: 17px; fill: currentColor; }
+
+  /* Footer */
+  footer.bar {
+    background: var(--ink); border-top: 1px solid rgba(255,255,255,.08);
+    padding: 20px 26px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; font-size: .84rem; color: rgba(255,255,255,.6);
+  }
+  footer.bar .f-links a { color: rgba(255,255,255,.75); text-decoration: none; margin-right: 22px; }
+  footer.bar .f-links a:hover { color: #fff; }
+  footer.bar .copy { letter-spacing: .04em; }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee .track, .scroll-down, .badge .dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">Johnbull <span>· CM/Mod</span></a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#services" class="hide-sm">What I Do</a>
+      <a href="#certificates" class="hide-sm">Certificates</a>
+      <a href="#companies">Work</a>
+      <a href="#testimonials" class="hide-sm">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="script">Hello, I'm</span>
+    <h1><b>Johnbull.</b></h1>
+    <p class="role">Community Manager &amp; Moderator — building, nurturing and protecting online communities.</p>
+    <span class="badge"><span class="dot"></span> Currently moderating — KindWorld Community</span>
+  </div>
+  <a class="scroll-down" href="#about" aria-label="Scroll to about">↓</a>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Community Moderation</span><span>Community Management</span><span>Engagement</span><span>Content Strategy</span><span>Social Media</span><span>Member Support</span>
+    <span>Community Moderation</span><span>Community Management</span><span>Engagement</span><span>Content Strategy</span><span>Social Media</span><span>Member Support</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow reveal">Who I Am and What I Do</p>
+    <div class="about-grid">
+      <div>
+        <p class="about-statement reveal">
+          My name is <span style="text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 8px;">Johnbull</span> — a skilled community manager and moderator located in Nigeria, Africa.
+          <span class="soft">I have collaborated with numerous crypto brands to grow and moderate their communities, elevate their social media visibility, and formulate comprehensive content strategies for their projects.</span>
+        </p>
+      </div>
+      <aside class="kindworld-card reveal">
+        <div class="tag">Current Role</div>
+        <h3>Moderator — KindWorld Community</h3>
+        <p>Currently serving as a moderator for the KindWorld community — keeping discussions respectful and on-topic, assisting members, and maintaining a positive, welcoming space for everyone.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow reveal">Services</p>
+    <h2 class="reveal">What I Do</h2>
+    <p class="section-sub reveal">Community management and moderation, backed by real digital marketing experience.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <span class="num">01</span>
+        <h3>Community Moderation</h3>
+        <p>Enforcing rules fairly, handling disputes, removing spam and toxicity, and keeping conversations safe, respectful and on-topic around the clock.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">02</span>
+        <h3>Community Management</h3>
+        <p>Welcoming new members, sparking and sustaining conversations, answering questions, and turning quiet channels into active, engaged communities.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">03</span>
+        <h3>Content Strategy</h3>
+        <p>Planning announcements, events and discussion prompts that give members a reason to show up, participate and stay.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">04</span>
+        <h3>Social Media Management</h3>
+        <p>Keeping brand channels active and visible with consistent posting, audience engagement and cross-platform community growth.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">05</span>
+        <h3>SEO &amp; Visibility</h3>
+        <p>Helping projects get discovered with SEO fundamentals that support the wider content and community strategy.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">06</span>
+        <h3>Member Support</h3>
+        <p>Acting as the friendly face of a project — answering questions, escalating issues, and making every member feel heard and valued.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="wrap">
+    <p class="eyebrow reveal">Verified &amp; Accredited</p>
+    <h2 class="reveal">My professional certificates</h2>
+    <div class="certs">
+      <figure class="reveal"><img src="assets/cert1.jpg" alt="Customer Success Strategic Management certificate" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/cert2.jpg" alt="Customer Success Advanced Concepts certificate" loading="lazy"></figure>
+      <figure class="reveal"><img src="assets/cert3.jpg" alt="Professional certificate" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANIES -->
+<section id="companies">
+  <div class="wrap">
+    <div class="company-grid">
+      <div>
+        <p class="eyebrow reveal">Experience</p>
+        <h2 class="reveal">I am fortunate to have worked with these communities &amp; companies</h2>
+        <div class="pills reveal">
+          <div class="pill current"><b>KindWorld</b><small>Community — Moderator (Current)</small></div>
+          <div class="pill">Decimated Games</div>
+          <div class="pill">Powerpoolcvp</div>
+          <div class="pill">Syscoin</div>
+        </div>
+      </div>
+      <div class="company-photo reveal">
+        <img src="assets/hero.jpg" alt="Johnbull" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <p class="eyebrow reveal">What My Clients Say</p>
+    <blockquote class="big-quote reveal">
+      Collaborating with Johnbull has been an absolute blessing. He successfully revamped our company with an amazing online rebrand. His detailed digital marketing strategy significantly improved our search engine rankings and enhanced our social media visibility.
+      <footer><strong>Seyi Adekola</strong> Founder and CEO, Whisper Consult</footer>
+    </blockquote>
+
+    <div class="letter reveal">
+      <p>Dear Johnbull,</p>
+      <p>I wanted to take a moment to express my heartfelt appreciation for your outstanding work on the social marketing campaign for Rgames. Your dedication, creativity, and passion have truly paid off, and we're thrilled with the results!</p>
+      <p>Your ability to understand our vision and translate it into engaging content has been impressive. Your strategic approach to social media has not only increased our online presence but also resonated with our target audience.</p>
+      <p>Your hard work has yielded significant growth in our followers, engagement, and overall brand awareness. Your contributions have been invaluable, and we're grateful for your commitment to excellence.</p>
+      <p>Please keep up the fantastic work! We're excited to see what the future holds for Rgames, and we're confident that your talent and expertise will continue to play a vital role in our success.</p>
+      <p>Thank you again for your outstanding efforts!</p>
+      <p>Best regards,</p>
+      <p class="sig">Alex. F</p>
+      <p class="role-line">Head of Marketing</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Get in Touch</h2>
+    <p class="section-sub reveal" style="margin-top:18px;">Looking for a community manager or moderator? Let's talk.</p>
+    <a class="email reveal" href="mailto:Johnbullmyson2021@gmail.com">Johnbullmyson2021@gmail.com</a>
+    <div class="follow reveal">
+      <div class="label">Follow me on social media</div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/johnbull-myson-6b4226177" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://x.com/dabeatzstacato" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+          X / Twitter
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bar">
+  <div class="f-links">
+    <a href="#">Terms &amp; Support</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+  <div class="copy">© 2026 Johnbull — Community Manager &amp; Moderator</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 90 + "ms";
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
